@@ -10,27 +10,23 @@ This project was developed as part of the ReDI School Machine Learning & AI clas
 
 Vehicle insurance claim data can be challenging because it may include missing values, inconsistent categories, outliers, and imbalanced target classes.
 
-In this project, I built a complete machine learning workflow to classify vehicle claim records into two possible labels:
-
-```text
-0 or 1
-```
+In this project, I built a complete machine learning workflow to classify vehicle claim records into two possible labels: `0` or `1`.
 
 The workflow includes:
 
-* Data loading
-* Data cleaning
-* Missing value handling
-* Outlier checking
-* Feature engineering
-* Categorical encoding
-* Numerical scaling
-* Handling class imbalance
-* Training different machine learning models
-* Comparing model performance
-* Threshold tuning
-* Cross-validation
-* Final prediction generation
+- Data loading
+- Data cleaning
+- Missing value handling
+- Outlier checking
+- Feature engineering
+- Categorical encoding
+- Numerical scaling
+- Handling class imbalance
+- Training different machine learning models
+- Comparing model performance
+- Threshold tuning
+- Cross-validation
+- Final prediction generation
 
 The best-performing model was a threshold-tuned XGBoost classifier.
 
@@ -46,17 +42,7 @@ The target column is:
 Label
 ```
 
-The model predicts whether each vehicle claim belongs to:
-
-```text
-Label 0
-```
-
-or:
-
-```text
-Label 1
-```
+The model predicts whether each vehicle claim belongs to `Label 0` or `Label 1`.
 
 ---
 
@@ -64,11 +50,11 @@ Label 1
 
 The project uses three main files:
 
-| File                      | Description                                    |
-| ------------------------- | ---------------------------------------------- |
-| `labeled_data.xlsx`       | Training data with known labels                |
-| `unlabeled_data.xlsx`     | Data without labels, used for final prediction |
-| `example_prediction.xlsx` | Example format for the final prediction file   |
+| File | Description |
+|---|---|
+| `labeled_data.xlsx` | Training data with known labels |
+| `unlabeled_data.xlsx` | Data without labels, used for final prediction |
+| `example_prediction.xlsx` | Example format for the final prediction file |
 
 The final prediction file should have the same structure as the example file:
 
@@ -76,15 +62,17 @@ The final prediction file should have the same structure as the example file:
 ID, Label
 ```
 
+In this repository, the dataset is included as `data/data.zip`.
+
 ---
 
 ## Dataset Shape
 
-| Dataset               |   Rows | Columns |
-| --------------------- | -----: | ------: |
-| Labeled data          | 37,636 |      26 |
-| Unlabeled data        | 16,130 |      25 |
-| Final prediction file | 16,130 |       2 |
+| Dataset | Rows | Columns |
+|---|---:|---:|
+| Labeled data | 37,636 | 26 |
+| Unlabeled data | 16,130 | 25 |
+| Final prediction file | 16,130 | 2 |
 
 ---
 
@@ -128,10 +116,10 @@ Label
 
 The labeled dataset was highly imbalanced.
 
-| Label |  Count | Percentage |
-| ----- | -----: | ---------: |
-| 0     | 33,501 |      89.0% |
-| 1     |  4,135 |      11.0% |
+| Label | Count | Percentage |
+|---|---:|---:|
+| 0 | 33,501 | 89.0% |
+| 1 | 4,135 | 11.0% |
 
 Because of this imbalance, accuracy alone was not enough to evaluate the model.
 
@@ -149,9 +137,7 @@ from sklearn.metrics import f1_score
 score = f1_score(y_true, y_pred, average="macro")
 ```
 
-Macro F1 calculates the F1 score for each class separately and then takes the average.
-
-This is useful for imbalanced datasets because it gives equal importance to both classes.
+Macro F1 calculates the F1 score for each class separately and then takes the average. This is useful for imbalanced datasets because it gives equal importance to both classes.
 
 ---
 
@@ -159,18 +145,18 @@ This is useful for imbalanced datasets because it gives equal importance to both
 
 The preprocessing steps included:
 
-* Cleaning and standardizing column names
-* Checking missing values
-* Handling missing numerical values
-* Handling missing categorical values
-* Converting date columns to datetime format
-* Cleaning inconsistent category values
-* Converting engine size into a usable numerical format
-* Checking impossible or suspicious values
-* Creating flags for unusual values
-* Applying soft outlier clipping
-* Scaling numerical features
-* Encoding categorical features
+- Cleaning and standardizing column names
+- Checking missing values
+- Handling missing numerical values
+- Handling missing categorical values
+- Converting date columns to datetime format
+- Cleaning inconsistent category values
+- Converting engine size into a usable numerical format
+- Checking impossible or suspicious values
+- Creating flags for unusual values
+- Applying soft outlier clipping
+- Scaling numerical features
+- Encoding categorical features
 
 These steps helped make the dataset more suitable for machine learning models.
 
@@ -211,37 +197,37 @@ These features were designed to capture relationships between vehicle age, milea
 
 Several machine learning models and imbalance-handling strategies were tested:
 
-* Logistic Regression with balanced class weights
-* Logistic Regression with threshold tuning
-* Logistic Regression with SMOTE
-* Logistic Regression with ADASYN
-* Logistic Regression with KMeansSMOTE
-* Random Forest with balanced class weights
-* Random Forest with threshold tuning
-* Random Forest with SMOTE
-* Random Forest with ADASYN
-* Random Forest with KMeansSMOTE
-* XGBoost with class imbalance weighting
-* XGBoost with threshold tuning
+- Logistic Regression with balanced class weights
+- Logistic Regression with threshold tuning
+- Logistic Regression with SMOTE
+- Logistic Regression with ADASYN
+- Logistic Regression with KMeansSMOTE
+- Random Forest with balanced class weights
+- Random Forest with threshold tuning
+- Random Forest with SMOTE
+- Random Forest with ADASYN
+- Random Forest with KMeansSMOTE
+- XGBoost with class imbalance weighting
+- XGBoost with threshold tuning
 
 ---
 
 ## Model Comparison
 
-| Model                               | Validation Macro F1 |
-| ----------------------------------- | ------------------: |
-| XGBoost threshold tuned             |              0.8126 |
-| XGBoost balanced                    |              0.8110 |
-| Random Forest threshold tuned       |              0.8101 |
-| Logistic Regression threshold tuned |              0.7762 |
-| Logistic Regression SMOTE           |              0.7760 |
-| Logistic Regression balanced        |              0.7721 |
-| Logistic Regression ADASYN          |              0.7685 |
-| Random Forest SMOTE                 |              0.7503 |
-| Random Forest ADASYN                |              0.7475 |
-| Logistic Regression KMeansSMOTE     |              0.7420 |
-| Random Forest KMeansSMOTE           |              0.6846 |
-| Random Forest balanced              |              0.6557 |
+| Model | Validation Macro F1 |
+|---|---:|
+| XGBoost threshold tuned | 0.8126 |
+| XGBoost balanced | 0.8110 |
+| Random Forest threshold tuned | 0.8101 |
+| Logistic Regression threshold tuned | 0.7762 |
+| Logistic Regression SMOTE | 0.7760 |
+| Logistic Regression balanced | 0.7721 |
+| Logistic Regression ADASYN | 0.7685 |
+| Random Forest SMOTE | 0.7503 |
+| Random Forest ADASYN | 0.7475 |
+| Logistic Regression KMeansSMOTE | 0.7420 |
+| Random Forest KMeansSMOTE | 0.6846 |
+| Random Forest balanced | 0.6557 |
 
 ---
 
@@ -289,9 +275,9 @@ Cross-validation was used to check that the model performance was stable and not
 
 XGBoost 3-fold cross-validation result:
 
-| Model            | CV Macro F1 Mean | CV Macro F1 Standard Deviation |
-| ---------------- | ---------------: | -----------------------------: |
-| XGBoost balanced |           0.8087 |                         0.0040 |
+| Model | CV Macro F1 Mean | CV Macro F1 Standard Deviation |
+|---|---:|---:|
+| XGBoost balanced | 0.8087 | 0.0040 |
 
 The low standard deviation shows that the model performance was relatively stable across different folds.
 
@@ -301,13 +287,7 @@ The low standard deviation shows that the model performance was relatively stabl
 
 After selecting the best model, the final model was trained and used to predict the labels for the unlabeled dataset.
 
-The final prediction file was saved as:
-
-```text
-final_prediction.xlsx
-```
-
-The final file contains two columns:
+The final prediction file should contain two columns:
 
 ```text
 ID
@@ -317,21 +297,19 @@ Label
 Final prediction shape:
 
 ```text
-16,130 rows × 2 columns
+16,130 rows x 2 columns
 ```
 
 Predicted label distribution:
 
 | Label | Percentage |
-| ----- | ---------: |
-| 0     |      80.3% |
-| 1     |      19.7% |
+|---|---:|
+| 0 | 80.3% |
+| 1 | 19.7% |
 
 ---
 
 ## Project Structure
-
-Recommended repository structure:
 
 ```text
 vehicle-claims-prediction-xgboost/
@@ -344,23 +322,12 @@ vehicle-claims-prediction-xgboost/
 ├── notebooks/
 │   └── ReDI_Competition_Dalileh_Oladzadeh.ipynb
 │
-├── outputs/
-│   └── final_prediction.xlsx
+├── data/
+│   └── data.zip
 │
 └── docs/
     └── project_description.docx
 ```
-
-If the dataset is allowed to be shared publicly, it can be placed inside a `data/` folder:
-
-```text
-data/
-├── labeled_data.xlsx
-├── unlabeled_data.xlsx
-└── example_prediction.xlsx
-```
-
-If the dataset is not included in the repository, the user should place the required Excel files inside a local `data/` folder before running the notebook.
 
 ---
 
@@ -379,9 +346,11 @@ cd vehicle-claims-prediction-xgboost
 pip install -r requirements.txt
 ```
 
-### 3. Add the data files
+### 3. Unzip the data file
 
-Place the following files inside a local `data/` folder:
+Unzip `data/data.zip` and place the Excel files in the same folder where the notebook expects them, or update the file paths in the notebook.
+
+The required files are:
 
 ```text
 labeled_data.xlsx
@@ -391,16 +360,10 @@ example_prediction.xlsx
 
 ### 4. Run the notebook
 
-Open and run the notebook:
+Open and run:
 
 ```text
 notebooks/ReDI_Competition_Dalileh_Oladzadeh.ipynb
-```
-
-The notebook will generate the final prediction file:
-
-```text
-final_prediction.xlsx
 ```
 
 ---
@@ -408,19 +371,6 @@ final_prediction.xlsx
 ## Requirements
 
 The main Python libraries used in this project are:
-
-```text
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
-imbalanced-learn
-xgboost
-openpyxl
-```
-
-A suggested `requirements.txt` file:
 
 ```text
 pandas
@@ -441,13 +391,13 @@ This project helped me practice a full machine learning workflow on a realistic 
 
 The most important lessons from this project were:
 
-* Accuracy is not enough for imbalanced datasets
-* Macro F1 is more suitable when both classes matter
-* Feature engineering can improve model performance
-* Threshold tuning can improve classification results
-* Oversampling methods do not always outperform class weighting
-* XGBoost works well for structured tabular data
-* Cross-validation is useful for checking model stability
+- Accuracy is not enough for imbalanced datasets
+- Macro F1 is more suitable when both classes matter
+- Feature engineering can improve model performance
+- Threshold tuning can improve classification results
+- Oversampling methods do not always outperform class weighting
+- XGBoost works well for structured tabular data
+- Cross-validation is useful for checking model stability
 
 ---
 
@@ -455,12 +405,12 @@ The most important lessons from this project were:
 
 Possible future improvements include:
 
-* More advanced hyperparameter tuning
-* SHAP analysis for model explainability
-* Comparison with LightGBM or CatBoost
-* Deeper feature importance analysis
-* A small Streamlit app for interactive prediction
-* More business interpretation of false positives and false negatives
+- More advanced hyperparameter tuning
+- SHAP analysis for model explainability
+- Comparison with LightGBM or CatBoost
+- Deeper feature importance analysis
+- A small Streamlit app for interactive prediction
+- More business interpretation of false positives and false negatives
 
 ---
 
@@ -476,6 +426,6 @@ This project was created as part of the ReDI School Machine Learning & AI course
 
 ## License
 
-This repository can be released under the MIT License for the code.
+This project uses the MIT License for the code.
 
 If the dataset belongs to a private or course-specific challenge, the raw data should only be shared if permission is granted by the challenge organizers.
